@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aurora Coffee | Жайлы атмосфера</title>
+
+    <!-- Қазақ тілін қолдайтын Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome иконкалары -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Түстер палитрасы және айнымалылар */
+        :root {
+            --primary: #c98c5a; 
+            --primary-dark: #a36d40;
+            --bg-color: #faf7f2; 
+            --bg-white: #ffffff;
+            --text-dark: #2b2118;
+            --text-light: #6a5c51;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Навигация (Navbar) */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(250, 247, 242, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: var(--primary); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover { color: var(--primary); }
+
+        .menu-btn {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* Басты экран (Hero Section) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(201, 140, 90, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(201, 140, 90, 0.6);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            margin-left: 15px;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--text-dark);
+        }
+
+        /* Ерекшеліктер бөлімі */
+        .features {
+            padding: 80px 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .feature-box {
+            background: var(--bg-white);
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-box i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .section-subtitle {
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Мәзір бөлімі (Жаңа) */
+        .menu-section {
+            padding: 80px 50px;
+            background-color: var(--bg-white); /* Фоннан ерекшеленуі үшін ақ түс */
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-category h3 {
+            font-size: 1.6rem;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid rgba(201, 140, 90, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .menu-category h3 i {
+            color: var(--primary);
+        }
+
+        .menu-item {
+            margin-bottom: 20px;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .menu-item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .menu-item-dots {
+            flex-grow: 1;
+            border-bottom: 2px dotted #d1c7bd;
+            margin: 0 15px;
+            position: relative;
+            top: -4px;
+        }
+
+        .menu-item-price {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .menu-item-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        /* Галерея бөлімі */
+        .gallery {
+            padding: 80px 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Подвал (Footer) */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 50px 20px 20px;
+        }
+
+        .social-icons {
+            margin: 20px 0;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover { color: var(--primary); }
+
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Анимация кластары (Scroll effect) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Мобильді бейімделу (Responsive) */
+        @media (max-width: 768px) {
+            nav { padding: 20px; }
+            
+            .menu-btn { display: block; }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--bg-color);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: left 0.3s ease;
+            }
+            
+            .nav-links.active { left: 0; }
+            
+            .nav-links a {
+                font-size: 1.5rem;
+                display: block;
+                padding: 15px;
+            }
+
+            .hero h1 { font-size: 2.5rem; }
+            
+            .btn-outline {
+                display: block;
+                margin: 15px auto 0;
+                width: fit-content;
+            }
+
+            .features, .menu-section, .gallery { padding: 50px 20px; }
+            
+            .menu-item-dots { display: none; } /* Телефонда нүктелерді алып тастап, кеңістік үнемдейміз */
+            .menu-item-header { border-bottom: 1px dashed #d1c7bd; padding-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav>
+        <a href="#" class="logo"><i class="fa-solid fa-mug-hot"></i> Aurora</a>
+        <div class="menu-btn"><i class="fa-solid fa-bars"></i></div>
+        <ul class="nav-links">
+            <li><a href="#home">Басты бет</a></li>
+            <li><a href="#about">Біз туралы</a></li>
+            <li><a href="#menu">Мәзір</a></li> <!-- Жаңа сілтеме қосылды -->
+            <li><a href="#gallery">Атмосфера</a></li>
+            <li><a href="#contact">Байланыс</a></li>
+        </ul>
+    </nav>
+
+    <!-- Басты экран -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Әр шынаяқтағы<br>шабыт</h1>
+            <p>Қаланың шуынан демалып, жаңа қуырылған кофе мен авторлық десерттердің дәмін татыңыз. Сіз үшін жасалған жайлылық.</p>
+            <a href="#menu" class="btn">Мәзірді көру</a>
+            <a href="#contact" class="btn btn-outline">Бізге келу</a>
+        </div>
+    </section>
+
+    <!-- Ерекшеліктер -->
+    <section class="features reveal" id="about">
+        <div class="feature-box">
+            <i class="fa-solid fa-seedling"></i>
+            <h3>Табиғи өнімдер</h3>
+            <p>Біз тек жоғары сапалы, 100% арабика мен балғын ингредиенттерді ғана қолданамыз.</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-couch"></i>
+            <h3>Жайлы атмосфера</h3>
+            <p>Достармен бас қосуға, кітап оқуға немесе ноутбукпен жұмыс істеуге таптырмас орын.</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-wifi"></i>
+            <h3>Тегін Wi-Fi</h3>
+            <p>Жұмысыңыз бен оқуыңыз үшін жылдам интернет және әр үстелде розеткалар қарастырылған.</p>
+        </div>
+    </section>
+
+    <!-- Мәзір (Жаңа бөлім) -->
+    <section class="menu-section reveal" id="menu">
+        <h2 class="section-title">Біздің мәзір</h2>
+        <p class="section-subtitle">Сүйіспеншілікпен дайындалған тағамдар мен сусындар</p>
+
+        <div class="menu-grid">
+            
+            <!-- Сусындар категориясы -->
+            <div class="menu-category">
+                <h3><i class="fa-solid fa-cup-togo"></i> Кофе және Сусындар</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Эспрессо</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">800 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Классикалық 100% арабика</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Капучино</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">1 200 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Эспрессо, ыстық сүт және қалың сүт көбігі</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Қарамельді Латте</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">1 400 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Нәзік сүт, эспрессо және үй қарамелі</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Цитрус лимонады</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">1 500 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Салқын, сергітетін апельсин мен лимон шырыны</div>
+                </div>
+            </div>
+
+            <!-- Ыстық тағамдар категориясы -->
+            <div class="menu-category">
+                <h3><i class="fa-solid fa-utensils"></i> Ыстық тағамдар</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Альфредо Пастасы</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">2 800 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Тауық еті, кілегей соусы және пармезан ірімшігі</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Клаб сэндвич</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">2 200 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Күркетауық, жұмыртқа, қызанақ, салат жапырағы + фри</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Кілегейлі саңырауқұлақ сорпасы</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">1 900 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Шампиньон, кілегей, қытырлақ нанмен ұсынылады</div>
+                </div>
+            </div>
+
+            <!-- Десерттер категориясы -->
+            <div class="menu-category">
+                <h3><i class="fa-solid fa-cake-candles"></i> Десерттер</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Нью-Йорк Чизкейгі</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">1 600 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Жидек соусымен ұсынылатын классикалық десерт</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Шоколадты Фондан</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">1 800 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Ыстық шоколадты кекс, ванильді балмұздақпен</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-header">
+                        <span class="menu-item-name">Тирамису</span>
+                        <span class="menu-item-dots"></span>
+                        <span class="menu-item-price">1 500 ₸</span>
+                    </div>
+                    <div class="menu-item-desc">Маскарпоне ірімшігі мен кофе қосылған итальяндық десерт</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section class="gallery reveal" id="gallery">
+        <h2 class="section-title">Біздің көрініс</h2>
+        <p class="section-subtitle">Кафенің ішкі атмосферасы</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://i.pinimg.com/originals/b0/fe/6a/b0fe6adf694735e90999009731575d4a.png?nii=t" alt="Кофе">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Интерьер">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=800&q=80" alt="Десерт">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=800&q=80" alt="Бариста">
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал (Footer) -->
+    <footer id="contact">
+        <h2>Aurora Coffee</h2>
+        <p style="margin-top: 15px;"><i class="fa-solid fa-location-dot"></i> Алматы қаласы, Абай даңғылы, 14</p>
+        <p><i class="fa-solid fa-clock"></i> Күнделікті: 08:00 - 23:00</p>
+        
+        <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Aurora Coffee. Барлық құқықтар қорғалған.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript (Анимация және Мобильді мәзір үшін) -->
+    <script>
+        // Мобильді гамбургер мәзірін ашу/жабу
+        const menuBtn = document.querySelector('.menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const menuIcon = document.querySelector('.menu-btn i');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if(navLinks.classList.contains('active')){
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            } else {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Мәзірден бір бөлімді таңдағанда мәзірді жабу
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Төмен айналдырғанда элементтердің жұмсақ пайда болуы (Scroll Reveal Animation)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
